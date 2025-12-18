@@ -112,34 +112,37 @@ const createChatLi = (message, className) => {
 };
 
 const generateResponse = (chatElement) => {
-  // const API_URL = "https://api.openai.com/v1/chat/completions";
-  const API_URL =
-    "https://openai-proxy.napdev.workers.dev?url=https://api.openai.com/v1/chat/completions";
   const messageElement = chatElement.querySelector("p");
-
-  // Define the properties and message for the API request
+  
+  // Sử dụng Hugging Face Inference API (miễn phí, không cần API key)
+  const API_URL = "https://api-inference.huggingface.co/models/microsoft/DialoGPT-medium";
+  
   const requestOptions = {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${API_KEY}`,
     },
     body: JSON.stringify({
-      model: "gpt-3.5-turbo",
-      messages: [{ role: "user", content: userMessage }],
+      inputs: {
+        past_user_inputs: [],
+        generated_responses: [],
+        text: userMessage
+      }
     }),
   };
 
-  // Send POST request to API, get response and set the reponse as paragraph text
   fetch(API_URL, requestOptions)
     .then((res) => res.json())
     .then((data) => {
-      messageElement.textContent = data.choices[0].message.content.trim();
+      if (data.generated_text) {
+        messageElement.textContent = data.generated_text;
+      } else {
+        messageElement.textContent = "Xin lỗi, tôi không thể trả lời ngay bây giờ. Vui lòng thử lại sau!";
+      }
     })
     .catch(() => {
       messageElement.classList.add("error");
-      messageElement.textContent =
-        "Oops! Something went wrong. Please try again.";
+      messageElement.textContent = "Xin lỗi, có lỗi xảy ra. Vui lòng thử lại!";
     })
     .finally(() => chatbox.scrollTo(0, chatbox.scrollHeight));
 };

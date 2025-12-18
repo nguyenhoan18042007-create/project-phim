@@ -135,5 +135,5 @@ const labels = ["data", "casts", "similar"];
 
   document.querySelector(".backdrop").classList.add("backdrop-hidden");
 
-  document.title = `${result.data.title || result.data.name} - Winboy Cinema`;
+  document.title = `${result.data.title || result.data.name} - Văn Hoàn Cinema`;
 })();

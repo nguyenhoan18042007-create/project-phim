@@ -186,5 +186,5 @@ const labels = ["data", "similar"];
 
   document.title = `Watch ${
     result.data.title || result.data.name
-  } - Winboy Cinema`;
+  } - Văn Hoàn Cinema`;
 })();
